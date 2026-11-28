@@ -219,7 +219,9 @@ def handler_alice(event, context):
         "input": [{"role": "user", "content": question}],
         "reasoning": {"effort": "none"},
         "max_output_tokens": 220 if search else 120,
-        "background": search,
+        # Алиса ждёт ответ всего 4,5 с. Принимаем задачу асинхронно и
+        # получаем результат по id в этом или следующем голосовом ходе.
+        "background": True,
         "store": True,
     }
     if search:
